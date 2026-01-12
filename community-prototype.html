@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦境博物馆 - APP原型完整页面</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* 手机框架 */
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 40px;
+            border: 12px solid #000;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 28px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+        
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e0e7ff;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .phone-screen::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .phone-screen::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .phone-screen::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 2px;
+        }
+        
+        /* 页面容器 */
+        .page {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+        }
+        
+        .page.active {
+            display: flex;
+        }
+        
+        /* 状态栏 */
+        .status-bar {
+            height: 44px;
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            font-size: 12px;
+            color: #e0e7ff;
+        }
+        
+        /* 内容区域 */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        
+        .content::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .content::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 2px;
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            height: 60px;
+            background: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 8px;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 11px;
+            color: #a5b4fc;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: rgba(139, 92, 246, 0.2);
+            color: #c4b5fd;
+        }
+        
+        .nav-icon {
+            font-size: 24px;
+        }
+        
+        /* 卡片 */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 12px;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+        
+        /* 按钮 */
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: white;
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-secondary {
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            color: #c4b5fd;
+        }
+        
+        /* 标题 */
+        .page-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e0e7ff;
+            padding: 16px;
+            text-align: center;
+        }
+        
+        /* 社区卡片 */
+        .community-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .community-card:active {
+            transform: scale(0.98);
+        }
+        
+        .community-card-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        .community-card-content {
+            padding: 12px;
+        }
+        
+        .community-card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .community-card-title {
+            font-weight: 600;
+            color: #e0e7ff;
+            margin-bottom: 4px;
+        }
+        
+        .community-card-desc {
+            font-size: 12px;
+            color: #a5b4fc;
+        }
+        
+        .community-card-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #a5b4fc;
+        }
+        
+        /* 标签 */
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 16px;
+            font-size: 11px;
+            color: #c4b5fd;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+        
+        /* 个人资料 */
+        .profile-header {
+            text-align: center;
+            padding: 20px 16px;
+            background: rgba(139, 92, 246, 0.1);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            margin: 0 auto 12px;
+        }
+        
+        .profile-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e0e7ff;
+            margin-bottom: 4px;
+        }
+        
+        .profile-bio {
+            font-size: 12px;
+            color: #a5b4fc;
+        }
+        
+        /* 统计 */
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            padding: 16px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 8px;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #8b5cf6;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #a5b4fc;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 p-8">
+    <div class="max-w-md mx-auto">
+        <!-- 手机框架 -->
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <!-- 状态栏 -->
+                <div class="status-bar">
+                    <span>9:41</span>
+                    <span>📶 📡 🔋</span>
+                </div>
+
+                <!-- 社区页 -->
+                <div class="page active" id="page-community">
+                    <div class="content">
+                        <div class="page-title">👥 梦境社区</div>
+                        
+                        <!-- 标签栏 -->
+                        <div style="padding: 12px 16px; overflow-x: auto; display: flex; gap: 8px;">
+                            <div style="padding: 6px 12px; background: linear-gradient(135deg, #8b5cf6, #a78bfa); border-radius: 16px; font-size: 12px; color: white; white-space: nowrap;">全部</div>
+                            <div style="padding: 6px 12px; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.4); border-radius: 16px; font-size: 12px; color: #c4b5fd; white-space: nowrap;">热门</div>
+                            <div style="padding: 6px 12px; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.4); border-radius: 16px; font-size: 12px; color: #c4b5fd; white-space: nowrap;">飞行</div>
+                            <div style="padding: 6px 12px; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.4); border-radius: 16px; font-size: 12px; color: #c4b5fd; white-space: nowrap;">冒险</div>
+                        </div>
+
+                        <!-- 社区卡片 1 -->
+                        <div class="community-card">
+                            <div class="community-card-image">🏰</div>
+                            <div class="community-card-content">
+                                <div class="community-card-header">
+                                    <div class="avatar">M</div>
+                                    <div>
+                                        <div style="font-size: 12px; font-weight: 600; color: #e0e7ff;">梦游者</div>
+                                        <div style="font-size: 10px; color: #a5b4fc;">2小时前</div>
+                                    </div>
+                                </div>
+                                <div class="community-card-title">在云端漂浮的城堡</div>
+                                <div class="community-card-desc">我梦到自己飞行在一个由云朵构成的城堡上方...</div>
+                                <div style="margin: 8px 0;">
+                                    <div class="tag">飞行</div>
+                                    <div class="tag">城堡</div>
+                                </div>
+                                <div class="community-card-footer">
+                                    <span>❤️ 234</span>
+                                    <span>💬 45</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 社区卡片 2 -->
+                        <div class="community-card">
+                            <div class="community-card-image">🌊</div>
+                            <div class="community-card-content">
+                                <div class="community-card-header">
+                                    <div class="avatar" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">L</div>
+                                    <div>
+                                        <div style="font-size: 12px; font-weight: 600; color: #e0e7ff;">月光漫步者</div>
+                                        <div style="font-size: 10px; color: #a5b4fc;">4小时前</div>
+                                    </div>
+                                </div>
+                                <div class="community-card-title">深海的秘密</div>
+                                <div class="community-card-desc">潜入深蓝色的海洋，发现了一个闪闪发光的水下宫殿...</div>
+                                <div style="margin: 8px 0;">
+                                    <div class="tag">冒险</div>
+                                    <div class="tag">海洋</div>
+                                </div>
+                                <div class="community-card-footer">
+                                    <span>❤️ 567</span>
+                                    <span>💬 89</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 社区卡片 3 -->
+                        <div class="community-card">
+                            <div class="community-card-image">🌲</div>
+                            <div class="community-card-content">
+                                <div class="community-card-header">
+                                    <div class="avatar" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">S</div>
+                                    <div>
+                                        <div style="font-size: 12px; font-weight: 600; color: #e0e7ff;">星辰追梦者</div>
+                                        <div style="font-size: 10px; color: #a5b4fc;">6小时前</div>
+                                    </div>
+                                </div>
+                                <div class="community-card-title">森林中的魔法</div>
+                                <div class="community-card-desc">在一片古老的森林里，每棵树都闪烁着魔法的光芒...</div>
+                                <div style="margin: 8px 0;">
+                                    <div class="tag">魔法</div>
+                                    <div class="tag">森林</div>
+                                </div>
+                                <div class="community-card-footer">
+                                    <span>❤️ 892</span>
+                                    <span>💬 156</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 个人资料页 -->
+                <div class="page" id="page-profile">
+                    <div class="content">
+                        <!-- 个人资料头部 -->
+                        <div class="profile-header">
+                            <div class="profile-avatar">Z</div>
+                            <div class="profile-name">梦想家</div>
+                            <div class="profile-bio">探索梦境的艺术与科学</div>
+                        </div>
+
+                        <!-- 统计 -->
+                        <div class="stats">
+                            <div class="stat-item">
+                                <div class="stat-value">42</div>
+                                <div class="stat-label">梦境数</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1.2k</div>
+                                <div class="stat-label">粉丝</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">8.3</div>
+                                <div class="stat-label">平均评分</div>
+                            </div>
+                        </div>
+
+                        <!-- 功能按钮 -->
+                        <div style="padding: 0 16px; margin-bottom: 16px;">
+                            <button class="btn btn-primary" style="width: 100%; margin-bottom: 8px;">编辑资料</button>
+                            <button class="btn btn-secondary" style="width: 100%; margin-bottom: 8px;">我的收藏</button>
+                            <button class="btn btn-secondary" style="width: 100%;">设置</button>
+                        </div>
+
+                        <!-- 最近活动 -->
+                        <div style="padding: 16px;">
+                            <div style="font-size: 12px; font-weight: 600; color: #e0e7ff; margin-bottom: 12px;">最近活动</div>
+                            
+                            <div class="card">
+                                <div style="font-size: 11px; color: #a5b4fc; margin-bottom: 4px;">📝 发布了新梦境</div>
+                                <div style="font-size: 12px; color: #e0e7ff;">在云端漂浮的城堡</div>
+                                <div style="font-size: 10px; color: #a5b4fc; margin-top: 4px;">今天 09:30</div>
+                            </div>
+
+                            <div class="card">
+                                <div style="font-size: 11px; color: #a5b4fc; margin-bottom: 4px;">❤️ 收到了 234 个赞</div>
+                                <div style="font-size: 12px; color: #e0e7ff;">您的梦境很受欢迎</div>
+                                <div style="font-size: 10px; color: #a5b4fc; margin-top: 4px;">昨天 14:20</div>
+                            </div>
+
+                            <div class="card">
+                                <div style="font-size: 11px; color: #a5b4fc; margin-bottom: 4px;">🎓 完成了课程</div>
+                                <div style="font-size: 12px; color: #e0e7ff;">MILD技巧入门</div>
+                                <div style="font-size: 10px; color: #a5b4fc; margin-top: 4px;">3天前</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部导航 -->
+                <div class="bottom-nav">
+                    <div class="nav-item" onclick="switchPage('page-home'); setActiveNav(0)">
+                        <div class="nav-icon">🏠</div>
+                        <div>首页</div>
+                    </div>
+                    <div class="nav-item" onclick="switchPage('page-museum'); setActiveNav(1)">
+                        <div class="nav-icon">🎨</div>
+                        <div>博物馆</div>
+                    </div>
+                    <div class="nav-item" onclick="switchPage('page-academy'); setActiveNav(2)">
+                        <div class="nav-icon">📚</div>
+                        <div>学院</div>
+                    </div>
+                    <div class="nav-item active" onclick="switchPage('page-community'); setActiveNav(3)">
+                        <div class="nav-icon">👥</div>
+                        <div>社区</div>
+                    </div>
+                    <div class="nav-item" onclick="switchPage('page-profile'); setActiveNav(4)">
+                        <div class="nav-icon">👤</div>
+                        <div>我的</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 控制说明 -->
+        <div style="margin-top: 20px; padding: 16px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; color: #a5b4fc; font-size: 12px;">
+            <div style="font-weight: 600; color: #e0e7ff; margin-bottom: 8px;">📱 补充页面</div>
+            <div>这是APP原型的补充页面集合，展示社区功能和个人资料页面。点击底部导航可切换页面。</div>
+        </div>
+    </div>
+
+    <script>
+        function switchPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                targetPage.querySelector('.content').scrollTop = 0;
+            }
+        }
+
+        function setActiveNav(index) {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach((item, i) => {
+                if (i === index) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

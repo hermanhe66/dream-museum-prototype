@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦境博物馆 - 完整原型演示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1a1a2e 50%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e0e7ff;
+            min-height: 100vh;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), inset 0 0 20px rgba(139, 92, 246, 0.1);
+        }
+        
+        .prototype-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .prototype-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(139, 92, 246, 0.4);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div class="glass-effect border-b border-purple-900/30">
+        <div class="max-w-7xl mx-auto px-4 py-6">
+            <div class="text-center">
+                <div class="text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent mb-2">
+                    🌙 梦境博物馆
+                </div>
+                <p class="text-gray-400">完整原型演示中心</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <!-- 介绍 -->
+        <div class="text-center mb-16 animate-slide-in">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">
+                探索梦境的艺术与科学
+            </h1>
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                "梦境博物馆"是一款创新的AI驱动型应用，将您的梦境转化为艺术作品，并通过深度心理分析帮助您了解自己的潜意识世界。
+            </p>
+        </div>
+
+        <!-- 原型卡片网格 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            
+            <!-- APP交互原型 -->
+            <div class="prototype-card glass-effect rounded-2xl overflow-hidden glow-effect animate-slide-in" style="animation-delay: 0.1s;">
+                <div class="h-48 bg-gradient-to-br from-purple-900/30 to-pink-900/30 flex items-center justify-center">
+                    <div class="text-6xl">📱</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-3">完整APP原型</h3>
+                    <p class="text-gray-400 mb-6">
+                        包含首页、梦境记录、生成进度、个人博物馆、控梦学院等完整的用户流程。
+                    </p>
+                    <div class="space-y-2 mb-6 text-sm text-gray-300">
+                        <div>✨ 真实手机框架交互</div>
+                        <div>🎤 梦境记录流程</div>
+                        <div>⚙️ AI生成进度追踪</div>
+                        <div>📚 控梦学院课程</div>
+                    </div>
+                    <a href="app-prototype.html" class="btn btn-primary w-full text-center">
+                        进入原型 →
+                    </a>
+                </div>
+            </div>
+
+            <!-- 社区与个人资料 -->
+            <div class="prototype-card glass-effect rounded-2xl overflow-hidden glow-effect animate-slide-in" style="animation-delay: 0.2s;">
+                <div class="h-48 bg-gradient-to-br from-cyan-900/30 to-blue-900/30 flex items-center justify-center">
+                    <div class="text-6xl">👥</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-3">社区与个人资料</h3>
+                    <p class="text-gray-400 mb-6">
+                        展示梦境社区的瀑布流展示、用户互动、个人资料页面。
+                    </p>
+                    <div class="space-y-2 mb-6 text-sm text-gray-300">
+                        <div>👥 梦境社区</div>
+                        <div>🏷️ 标签分类筛选</div>
+                        <div>❤️ 点赞评论互动</div>
+                        <div>👤 个人资料展示</div>
+                    </div>
+                    <a href="community-prototype.html" class="btn btn-primary w-full text-center">
+                        进入原型 →
+                    </a>
+                </div>
+            </div>
+
+            <!-- 高保真详情页 -->
+            <div class="prototype-card glass-effect rounded-2xl overflow-hidden glow-effect animate-slide-in" style="animation-delay: 0.3s;">
+                <div class="h-48 bg-gradient-to-br from-green-900/30 to-emerald-900/30 flex items-center justify-center">
+                    <div class="text-6xl">🎨</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-3">高保真详情页</h3>
+                    <p class="text-gray-400 mb-6">
+                        展示梦境社区、视频生成、心理分析等高保真设计页面。
+                    </p>
+                    <div class="space-y-2 mb-6 text-sm text-gray-300">
+                        <div>🎨 梦境社区画廊</div>
+                        <div>🎬 梦境视频生成</div>
+                        <div>🧠 心理分析报告</div>
+                        <div>📊 数据可视化</div>
+                    </div>
+                    <a href="hifi-prototype.html" class="btn btn-primary w-full text-center">
+                        进入原型 →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 文档与资源 -->
+        <div class="glass-effect rounded-2xl p-8 glow-effect mb-16 animate-slide-in" style="animation-delay: 0.4s;">
+            <h2 class="text-2xl font-bold mb-8 text-center">📚 完整文档与资源</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="prd.md" class="glass-effect rounded-lg p-4 hover:bg-purple-900/20 transition">
+                    <div class="font-semibold mb-2">📄 产品需求文档 (PRD)</div>
+                    <p class="text-sm text-gray-400">完整的产品定位、功能模块、用户路径、技术方案、变现模式</p>
+                </a>
+                <a href="prototype-guide.md" class="glass-effect rounded-lg p-4 hover:bg-purple-900/20 transition">
+                    <div class="font-semibold mb-2">📖 原型设计指南</div>
+                    <p class="text-sm text-gray-400">高保真原型的设计理念、交互特性、视觉风格详细说明</p>
+                </a>
+                <a href="app-guide.md" class="glass-effect rounded-lg p-4 hover:bg-purple-900/20 transition">
+                    <div class="font-semibold mb-2">📱 APP原型指南</div>
+                    <p class="text-sm text-gray-400">交互式原型的页面架构、设计系统、用户流程、技术实现</p>
+                </a>
+                <a href="market-research.md" class="glass-effect rounded-lg p-4 hover:bg-purple-900/20 transition">
+                    <div class="font-semibold mb-2">📊 市场调研报告</div>
+                    <p class="text-sm text-gray-400">市场现状、竞品分析、机会点与差异化策略</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- 功能特性 -->
+        <div class="glass-effect rounded-2xl p-8 glow-effect mb-16 animate-slide-in" style="animation-delay: 0.5s;">
+            <h2 class="text-2xl font-bold mb-8 text-center">✨ 核心功能特性</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="text-4xl mb-3">🎤</div>
+                    <h3 class="font-semibold mb-2">语音记录</h3>
+                    <p class="text-sm text-gray-400">一键语音记录梦境，AI自动转录</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-3">🖼️</div>
+                    <h3 class="font-semibold mb-2">AI视觉化</h3>
+                    <p class="text-sm text-gray-400">梦境转化为艺术画作</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-3">📊</div>
+                    <h3 class="font-semibold mb-2">数据分析</h3>
+                    <p class="text-sm text-gray-400">情绪、趋势、心理指标可视化</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-3">👥</div>
+                    <h3 class="font-semibold mb-2">社区互动</h3>
+                    <p class="text-sm text-gray-400">分享、评论、发现他人梦境</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-3">📚</div>
+                    <h3 class="font-semibold mb-2">控梦学院</h3>
+                    <p class="text-sm text-gray-400">系统化清醒梦训练课程</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-3">🎬</div>
+                    <h3 class="font-semibold mb-2">视频生成</h3>
+                    <p class="text-sm text-gray-400">梦境动态视频片段</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-3">💰</div>
+                    <h3 class="font-semibold mb-2">定制商品</h3>
+                    <p class="text-sm text-gray-400">高清海报、实物挂画</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-3">🎨</div>
+                    <h3 class="font-semibold mb-2">个人博物馆</h3>
+                    <p class="text-sm text-gray-400">梦境作品集与数据统计</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速导航 -->
+        <div class="glass-effect rounded-2xl p-8 glow-effect animate-slide-in" style="animation-delay: 0.6s;">
+            <h2 class="text-2xl font-bold mb-6 text-center">🚀 快速导航</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <a href="app-prototype.html" class="glass-effect rounded-lg p-4 hover:bg-purple-900/20 transition text-center">
+                    <div class="text-3xl mb-2">📱</div>
+                    <div class="font-semibold">APP交互原型</div>
+                    <p class="text-xs text-gray-400 mt-1">完整的手机应用体验</p>
+                </a>
+                <a href="community-prototype.html" class="glass-effect rounded-lg p-4 hover:bg-purple-900/20 transition text-center">
+                    <div class="text-3xl mb-2">👥</div>
+                    <div class="font-semibold">社区与资料</div>
+                    <p class="text-xs text-gray-400 mt-1">用户互动与个人页面</p>
+                </a>
+                <a href="hifi-prototype.html" class="glass-effect rounded-lg p-4 hover:bg-purple-900/20 transition text-center">
+                    <div class="text-3xl mb-2">🎨</div>
+                    <div class="font-semibold">高保真设计</div>
+                    <p class="text-xs text-gray-400 mt-1">详情页与可视化</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="border-t border-purple-900/30 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-400">
+            <p>🌙 梦境博物馆 - 探索梦境的艺术与科学</p>
+            <p class="text-sm mt-2">由 Manus AI 设计与开发 | 完整原型演示中心</p>
+        </div>
+    </div>
+</body>
+</html>
